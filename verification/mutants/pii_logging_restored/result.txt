@@ -1,0 +1,14 @@
+..........F...........                                                   [100%]
+=================================== FAILURES ===================================
+___________ TestSecurity.test_no_pii_in_audit_or_persisted_callback ____________
+../../../tests/test_commerce.py:131: in test_no_pii_in_audit_or_persisted_callback
+    assert secret not in stored
+E   assert 'alice@example.test' not in '{"event_id"...order_id":1}'
+E     
+E     'alice@example.test' is contained here:
+E       ,"email":"alice@example.test","phone":"+1-202-555-0101","address":"1 Private Street","note":"call alice@example.test"}{"event_id":"evt-privacy","order_id":1}
+E     ?           ++++++++++++++++++
+=========================== short test summary info ============================
+FAILED tests/test_commerce.py::TestSecurity::test_no_pii_in_audit_or_persisted_callback
+1 failed, 21 passed in 12.28s
+
