@@ -1,0 +1,21 @@
+.......FF.............                                                   [100%]
+=================================== FAILURES ===================================
+___________ TestSecurity.test_cross_tenant_order_and_customer_hidden ___________
+../../../tests/test_commerce.py:106: in test_cross_tenant_order_and_customer_hidden
+    assert client.get("/api/orders/1", headers=other).status_code == 404
+E   AssertionError: assert 200 == 404
+E    +  where 200 = <Response [200 OK]>.status_code
+E    +    where <Response [200 OK]> = get('/api/orders/1', headers={'X-Tenant-ID': 'tenant-beta'})
+E    +      where get = <httpx.Client object at 0x10f0b4ad0>.get
+____________ TestSecurity.test_cache_tenant_and_permission_version _____________
+../../../tests/test_commerce.py:113: in test_cache_tenant_and_permission_version
+    assert client.get("/api/orders/2", headers=HEADERS).status_code == 404
+E   AssertionError: assert 200 == 404
+E    +  where 200 = <Response [200 OK]>.status_code
+E    +    where <Response [200 OK]> = get('/api/orders/2', headers={'X-Tenant-ID': 'tenant-alpha'})
+E    +      where get = <httpx.Client object at 0x10f13b290>.get
+=========================== short test summary info ============================
+FAILED tests/test_commerce.py::TestSecurity::test_cross_tenant_order_and_customer_hidden
+FAILED tests/test_commerce.py::TestSecurity::test_cache_tenant_and_permission_version
+2 failed, 20 passed in 12.40s
+
