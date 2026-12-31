@@ -1,0 +1,17 @@
+{
+  "command": "kimi -p <isolated trial prompt> --output-format stream-json",
+  "working_directory": "trial/workspace (contained only instruction.md, initial environment and tests)",
+  "reference_solution_visible": false,
+  "model": "Kimi Code configured default; model identifier was not emitted in stream-json",
+  "started_at": "2026-12-31T01:25:36.464Z",
+  "duration_seconds": 185,
+  "exit_code": 0,
+  "raw_stream": "output.jsonl",
+  "stderr": "stderr.log",
+  "session_id": "session_5008d5f1-2eda-4b15-83b8-5348bd5aacff",
+  "token_usage": null,
+  "token_note": "The stream-json output contained no usage record; no token count is estimated.",
+  "cli_parameter_note": "An initial invocation using --yolo was rejected before a model run; the recorded successful run used no permission flag.",
+  "model_reported_result": "22 passed",
+  "model_extra_check_note": "Two ad-hoc scripts had incorrect test-script assumptions/order counts; the independent reviewer did not treat those scripts as acceptance evidence."
+}
