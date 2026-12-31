@@ -1,0 +1,10 @@
+{"recorded_at": "2026-12-31T01:23:22.434016+00:00", "event": "initial-contract-and-environment", "evidence": "environment/app", "exit_code": null, "duration_seconds": null, "token_usage": null}
+{"recorded_at": "2026-12-31T01:30:41.438831+00:00", "event": "initial-empty-submission-rejected", "evidence": "verification/empty.txt", "exit_code": 1, "duration_seconds": 12.38, "token_usage": null}
+{"recorded_at": "2026-12-31T01:28:41.430859+00:00", "event": "blind-model-trial", "evidence": "trial/output.jsonl", "exit_code": 0, "duration_seconds": 185, "token_usage": null}
+{"recorded_at": "2026-12-31T01:29:25.787171+00:00", "event": "independent-trial-review", "evidence": "verification/trial-review.txt", "exit_code": 0, "duration_seconds": 13.36, "token_usage": null}
+{"recorded_at": "2026-12-31T01:30:03.939135+00:00", "event": "reference-solution-packaged", "evidence": "solution/solve.sh", "exit_code": 0, "duration_seconds": null, "token_usage": null}
+{"recorded_at": "2026-12-31T01:33:02.889380+00:00", "event": "mutation-matrix-six-of-six-killed", "evidence": "verification/mutation-report.json", "exit_code": 0, "duration_seconds": 62.647, "token_usage": null}
+{"recorded_at": "2026-12-31T01:30:47.353234+00:00", "event": "clean-reproduction-1", "evidence": "verification/reproduce/run-1.txt", "exit_code": 0, "duration_seconds": 21.69, "token_usage": null}
+{"recorded_at": "2026-12-31T01:31:12.185642+00:00", "event": "clean-reproduction-2", "evidence": "verification/reproduce/run-2.txt", "exit_code": 0, "duration_seconds": 24.544, "token_usage": null}
+{"recorded_at": "2026-12-31T01:31:33.937812+00:00", "event": "clean-reproduction-3", "evidence": "verification/reproduce/run-3.txt", "exit_code": 0, "duration_seconds": 21.476, "token_usage": null}
+{"recorded_at": "2026-12-31T01:34:48.461400+00:00", "event": "package-and-license-audit", "evidence": "verification/package-audit.json", "exit_code": 0, "duration_seconds": null, "token_usage": null}
