@@ -1,0 +1,29 @@
+{
+  "runs": [
+    {
+      "run": 1,
+      "solve_exit_code": 0,
+      "verify_exit_code": 0,
+      "initial_venv_absent": true,
+      "duration_seconds": 21.69,
+      "log": "verification/reproduce/run-1.txt"
+    },
+    {
+      "run": 2,
+      "solve_exit_code": 0,
+      "verify_exit_code": 0,
+      "initial_venv_absent": true,
+      "duration_seconds": 24.544,
+      "log": "verification/reproduce/run-2.txt"
+    },
+    {
+      "run": 3,
+      "solve_exit_code": 0,
+      "verify_exit_code": 0,
+      "initial_venv_absent": true,
+      "duration_seconds": 21.476,
+      "log": "verification/reproduce/run-3.txt"
+    }
+  ],
+  "all_passed": true
+}

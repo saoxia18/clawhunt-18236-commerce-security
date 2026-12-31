@@ -1,0 +1,60 @@
+$ bash solution/solve.sh
+
+SOLVE_EXIT=0
+Looking in indexes: https://pypi.tuna.tsinghua.edu.cn/simple
+Collecting annotated-doc==0.0.7 (from -r environment/requirements.lock (line 3))
+  Using cached https://pypi.tuna.tsinghua.edu.cn/packages/5e/b1/9530d6bee606979d54501adcc767d958a38929827f11a524b0d93429d2ad/annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+Collecting annotated-types==0.9.0 (from -r environment/requirements.lock (line 7))
+  Using cached https://pypi.tuna.tsinghua.edu.cn/packages/55/0d/2169574afa94e34f477ceba1e739ae508ddc920b8a54c9e8fa6427054fda/annotated_types-0.9.0-py3-none-any.whl (13 kB)
+Collecting anyio==4.17.0 (from -r environment/requirements.lock (line 11))
+  Using cached https://pypi.tuna.tsinghua.edu.cn/packages/7f/91/e3093099b1b5fc519da2d0a3c08068408f0e9693481ae7bce5ccfd444280/anyio-4.17.0-py3-none-any.whl (134 kB)
+Collecting certifi==2026.11.20 (from -r environment/requirements.lock (line 17))
+  Using cached https://pypi.tuna.tsinghua.edu.cn/packages/6d/39/5eec3296860b94ac20bb8ed807725b88f6adfab3f343df592afd975f5f86/certifi-2026.11.20-py3-none-any.whl (127 kB)
+Collecting click==8.5.1 (from -r environment/requirements.lock (line 23))
+  Using cached https://pypi.tuna.tsinghua.edu.cn/packages/31/7d/164b7ffc8624fe9efb4221bf9af485d5c1e41b9ae118045d2b6dc5457d8b/click-8.5.1-py3-none-any.whl (126 kB)
+Collecting fastapi==0.128.0 (from -r environment/requirements.lock (line 27))
+  Using cached https://pypi.tuna.tsinghua.edu.cn/packages/5c/05/5cbb59154b093548acd0f4c7c474a118eda06da25aa75c616b72d8fcd92a/fastapi-0.128.0-py3-none-any.whl (103 kB)
+Collecting greenlet==3.2.4 (from -r environment/requirements.lock (line 31))
+  Using cached https://pypi.tuna.tsinghua.edu.cn/packages/a4/de/f28ced0a67749cac23fecb02b694f6473f47686dff6afaa211d186e2ef9c/greenlet-3.2.4-cp311-cp311-macosx_11_0_universal2.whl (272 kB)
+Collecting h11==0.16.0 (from -r environment/requirements.lock (line 99))
+  Using cached https://pypi.tuna.tsinghua.edu.cn/packages/04/4b/29cac41a4d98d144bf5f6d33995617b185d14b22401f75ca86f384e87ff1/h11-0.16.0-py3-none-any.whl (37 kB)
+Collecting httpcore==1.0.9 (from -r environment/requirements.lock (line 105))
+  Using cached https://pypi.tuna.tsinghua.edu.cn/packages/7e/f5/f66802a942d491edb555dd61e3a9961140fd64c90bce1eafd741609d334d/httpcore-1.0.9-py3-none-any.whl (78 kB)
+Collecting httpx==0.28.1 (from -r environment/requirements.lock (line 109))
+  Using cached https://pypi.tuna.tsinghua.edu.cn/packages/2a/39/e50c7c3a983047577ee07d2a9e53faf5a69493943ec3f6a384bdc792deb2/httpx-0.28.1-py3-none-any.whl (73 kB)
+Collecting idna==3.22 (from -r environment/requirements.lock (line 113))
+  Using cached https://pypi.tuna.tsinghua.edu.cn/packages/30/a7/caf58945e4b58d65a2e1600a58874c054186ed409c4ea39de423a0862dcb/idna-3.22-py3-none-any.whl (70 kB)
+Collecting iniconfig==2.3.1 (from -r environment/requirements.lock (line 119))
+  Using cached https://pypi.tuna.tsinghua.edu.cn/packages/56/43/4ca9e49d27a1fcf6bece6f6aec0ea46bb9112489b93d4b688fb415457bdb/iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Collecting packaging==26.4 (from -r environment/requirements.lock (line 123))
+  Using cached https://pypi.tuna.tsinghua.edu.cn/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl (140 kB)
+Collecting pluggy==1.7.0 (from -r environment/requirements.lock (line 127))
+  Using cached https://pypi.tuna.tsinghua.edu.cn/packages/40/9e/2b38731e0fc536806f16490e1a12d7f0dc2a1235aa8cc07bcc75416a7daa/pluggy-1.7.0-py3-none-any.whl (27 kB)
+Collecting pydantic==2.14.4 (from -r environment/requirements.lock (line 131))
+  Using cached https://pypi.tuna.tsinghua.edu.cn/packages/8a/8c/824a686c4ba815ddb0722f9e66272088bccd4e1ae1d2f7015375e4a4fc7f/pydantic-2.14.4-py3-none-any.whl (494 kB)
+Collecting pydantic-core==2.50.5 (from -r environment/requirements.lock (line 135))
+  Using cached https://pypi.tuna.tsinghua.edu.cn/packages/e6/3b/8b75df5dbcd09d81e536edc17d1d77767a4044fa5b90cf875c4100bb7ce7/pydantic_core-2.50.5-cp311-cp311-macosx_11_0_arm64.whl (2.1 MB)
+Collecting pygments==2.21.1 (from -r environment/requirements.lock (line 277))
+  Using cached https://pypi.tuna.tsinghua.edu.cn/packages/1e/69/7571ad1e4f4bc84a53d917d18e4cf0b75c2c71b2ee5baeb44637a91c47f6/pygments-2.21.1-py3-none-any.whl (1.3 MB)
+Collecting pytest==8.4.2 (from -r environment/requirements.lock (line 281))
+  Using cached https://pypi.tuna.tsinghua.edu.cn/packages/a8/a4/20da314d277121d6534b3a980b29035dcd51e6744bd79075a6ce8fa4eb8d/pytest-8.4.2-py3-none-any.whl (365 kB)
+Collecting sqlalchemy==2.0.45 (from -r environment/requirements.lock (line 285))
+  Using cached https://pypi.tuna.tsinghua.edu.cn/packages/a2/1c/769552a9d840065137272ebe86ffbb0bc92b0f1e0a68ee5266a225f8cd7b/sqlalchemy-2.0.45-cp311-cp311-macosx_11_0_arm64.whl (2.2 MB)
+Collecting starlette==0.50.0 (from -r environment/requirements.lock (line 339))
+  Using cached https://pypi.tuna.tsinghua.edu.cn/packages/d9/52/1064f510b141bd54025f9b55105e26d1fa970b9be67ad766380a3c9b74b0/starlette-0.50.0-py3-none-any.whl (74 kB)
+Collecting typing-extensions==4.16.0 (from -r environment/requirements.lock (line 343))
+  Using cached https://pypi.tuna.tsinghua.edu.cn/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Collecting typing-inspection==0.4.5 (from -r environment/requirements.lock (line 354))
+  Using cached https://pypi.tuna.tsinghua.edu.cn/packages/de/0c/ea2544850a7c135e15033a5c7a8e7211136184b7ae63e2239d557c2b3019/typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Collecting uvicorn==0.38.0 (from -r environment/requirements.lock (line 358))
+  Using cached https://pypi.tuna.tsinghua.edu.cn/packages/ee/d9/d88e73ca598f4f6ff671fb5fde8a32925c2e08a637303a1d12883c7305fa/uvicorn-0.38.0-py3-none-any.whl (68 kB)
+Installing collected packages: typing-extensions, pygments, pluggy, packaging, iniconfig, idna, h11, greenlet, click, certifi, annotated-types, annotated-doc, uvicorn, typing-inspection, sqlalchemy, pytest, pydantic-core, httpcore, anyio, starlette, pydantic, httpx, fastapi
+Successfully installed annotated-doc-0.0.7 annotated-types-0.9.0 anyio-4.17.0 certifi-2026.11.20 click-8.5.1 fastapi-0.128.0 greenlet-3.2.4 h11-0.16.0 httpcore-1.0.9 httpx-0.28.1 idna-3.22 iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 pydantic-2.14.4 pydantic-core-2.50.5 pygments-2.21.1 pytest-8.4.2 sqlalchemy-2.0.45 starlette-0.50.0 typing-extensions-4.16.0 typing-inspection-0.4.5 uvicorn-0.38.0
+
+[notice] A new release of pip is available: 24.0 -> 26.3.1
+[notice] To update, run: python -m pip install --upgrade pip
+Verifier integrity: OK
+......................                                                   [100%]
+22 passed in 12.79s
+
+VERIFY_EXIT=0
