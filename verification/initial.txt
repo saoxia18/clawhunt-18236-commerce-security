@@ -1,0 +1,17 @@
+..F.FFF..FFF.FFFFF.FF.                                                   [100%]
+=========================== short test summary info ============================
+FAILED tests/test_commerce.py::TestSecurity::test_wrong_signature_is_rejected
+FAILED tests/test_commerce.py::TestSecurity::test_stale_and_future_timestamps_rejected
+FAILED tests/test_commerce.py::TestSecurity::test_sequential_replay_is_stable
+FAILED tests/test_commerce.py::TestSecurity::test_fifty_concurrent_replays_commit_once
+FAILED tests/test_commerce.py::TestSecurity::test_customer_tenant_on_create
+FAILED tests/test_commerce.py::TestSecurity::test_no_pii_in_audit_or_persisted_callback
+FAILED tests/test_commerce.py::TestSecurity::test_deterministic_audit_chain_across_restart
+FAILED tests/test_commerce.py::TestSecurity::test_erasure_retains_anonymized_customer_and_audit
+FAILED tests/test_commerce.py::TestSecurity::test_erasure_does_not_break_hash_chain
+FAILED tests/test_commerce.py::TestRecovery::test_recovery_of_crash_points[before_processing_commit]
+FAILED tests/test_commerce.py::TestRecovery::test_recovery_of_crash_points[after_processing_before_audit]
+FAILED tests/test_commerce.py::TestRecovery::test_recovery_of_crash_points[after_audit_before_checkpoint]
+FAILED tests/test_commerce.py::TestRefunds::test_refund_idempotent_and_distinct_references_allowed
+FAILED tests/test_commerce.py::TestRefunds::test_cross_tenant_and_unpaid_refund_rejected
+14 failed, 8 passed in 12.65s

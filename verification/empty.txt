@@ -1,0 +1,314 @@
+Looking in indexes: https://pypi.tuna.tsinghua.edu.cn/simple
+Requirement already satisfied: annotated-doc==0.0.7 in ./.venv/lib/python3.11/site-packages (from -r environment/requirements.lock (line 3)) (0.0.7)
+Requirement already satisfied: annotated-types==0.9.0 in ./.venv/lib/python3.11/site-packages (from -r environment/requirements.lock (line 7)) (0.9.0)
+Requirement already satisfied: anyio==4.17.0 in ./.venv/lib/python3.11/site-packages (from -r environment/requirements.lock (line 11)) (4.17.0)
+Requirement already satisfied: certifi==2026.11.20 in ./.venv/lib/python3.11/site-packages (from -r environment/requirements.lock (line 17)) (2026.11.20)
+Requirement already satisfied: click==8.5.1 in ./.venv/lib/python3.11/site-packages (from -r environment/requirements.lock (line 23)) (8.5.1)
+Requirement already satisfied: fastapi==0.128.0 in ./.venv/lib/python3.11/site-packages (from -r environment/requirements.lock (line 27)) (0.128.0)
+Requirement already satisfied: greenlet==3.2.4 in ./.venv/lib/python3.11/site-packages (from -r environment/requirements.lock (line 31)) (3.2.4)
+Requirement already satisfied: h11==0.16.0 in ./.venv/lib/python3.11/site-packages (from -r environment/requirements.lock (line 99)) (0.16.0)
+Requirement already satisfied: httpcore==1.0.9 in ./.venv/lib/python3.11/site-packages (from -r environment/requirements.lock (line 105)) (1.0.9)
+Requirement already satisfied: httpx==0.28.1 in ./.venv/lib/python3.11/site-packages (from -r environment/requirements.lock (line 109)) (0.28.1)
+Requirement already satisfied: idna==3.22 in ./.venv/lib/python3.11/site-packages (from -r environment/requirements.lock (line 113)) (3.22)
+Requirement already satisfied: iniconfig==2.3.1 in ./.venv/lib/python3.11/site-packages (from -r environment/requirements.lock (line 119)) (2.3.1)
+Requirement already satisfied: packaging==26.4 in ./.venv/lib/python3.11/site-packages (from -r environment/requirements.lock (line 123)) (26.4)
+Requirement already satisfied: pluggy==1.7.0 in ./.venv/lib/python3.11/site-packages (from -r environment/requirements.lock (line 127)) (1.7.0)
+Requirement already satisfied: pydantic==2.14.4 in ./.venv/lib/python3.11/site-packages (from -r environment/requirements.lock (line 131)) (2.14.4)
+Requirement already satisfied: pydantic-core==2.50.5 in ./.venv/lib/python3.11/site-packages (from -r environment/requirements.lock (line 135)) (2.50.5)
+Requirement already satisfied: pygments==2.21.1 in ./.venv/lib/python3.11/site-packages (from -r environment/requirements.lock (line 277)) (2.21.1)
+Requirement already satisfied: pytest==8.4.2 in ./.venv/lib/python3.11/site-packages (from -r environment/requirements.lock (line 281)) (8.4.2)
+Requirement already satisfied: sqlalchemy==2.0.45 in ./.venv/lib/python3.11/site-packages (from -r environment/requirements.lock (line 285)) (2.0.45)
+Requirement already satisfied: starlette==0.50.0 in ./.venv/lib/python3.11/site-packages (from -r environment/requirements.lock (line 339)) (0.50.0)
+Requirement already satisfied: typing-extensions==4.16.0 in ./.venv/lib/python3.11/site-packages (from -r environment/requirements.lock (line 343)) (4.16.0)
+Requirement already satisfied: typing-inspection==0.4.5 in ./.venv/lib/python3.11/site-packages (from -r environment/requirements.lock (line 354)) (0.4.5)
+Requirement already satisfied: uvicorn==0.38.0 in ./.venv/lib/python3.11/site-packages (from -r environment/requirements.lock (line 358)) (0.38.0)
+Verifier integrity: OK
+.FF.FFF..FFF.FFFFF.FF.                                                   [100%]
+=================================== FAILURES ===================================
+____________ TestSecurity.test_valid_callback_commits_exactly_once _____________
+
+self = <test_commerce.TestSecurity object at 0x1097592d0>
+client = <httpx.Client object at 0x109753b10>
+db = PosixPath('/private/var/folders/xg/b7yb8vf54_194cc6jww6_nsr0000gn/T/pytest-of-bruceliu/pytest-177/test_valid_callback_commits_ex0/commerce.db')
+
+    def test_valid_callback_commits_exactly_once(self, client, db):
+        assert client.get("/api/orders/1", headers=HEADERS).json()["status"] == "pending"
+        result = paid(client)
+        assert result["order"]["status"] == "paid"
+>       assert client.get("/api/orders/1", headers=HEADERS).json() == result["order"]
+E       AssertionError: assert {'amount_cent...ts': 172, ...} == {'amount_cent...ts': 172, ...}
+E         
+E         Omitting 10 identical items, use -vv to show
+E         Differing items:
+E         {'status': 'pending'} != {'status': 'paid'}
+E         Use -v to get more diff
+
+tests/test_commerce.py:67: AssertionError
+________________ TestSecurity.test_wrong_signature_is_rejected _________________
+
+self = <test_commerce.TestSecurity object at 0x109759b90>
+client = <httpx.Client object at 0x109733450>
+db = PosixPath('/private/var/folders/xg/b7yb8vf54_194cc6jww6_nsr0000gn/T/pytest-of-bruceliu/pytest-177/test_wrong_signature_is_reject0/commerce.db')
+
+    def test_wrong_signature_is_rejected(self, client, db):
+        body = payload()
+        headers = signature(body)
+        headers["X-Signature"] = "0" * 64
+>       assert callback(client, body, headers).status_code == 401
+E       assert 200 == 401
+E        +  where 200 = <Response [200 OK]>.status_code
+E        +    where <Response [200 OK]> = callback(<httpx.Client object at 0x109733450>, b'{"event_id":"evt-1","order_id":1}', {'X-Signature': '0000000000000000000000000000000000000000000000000000000000000000', 'X-Tenant-ID': 'tenant-alpha', 'X-Timestamp': '1798680630'})
+
+tests/test_commerce.py:75: AssertionError
+____________ TestSecurity.test_stale_and_future_timestamps_rejected ____________
+
+self = <test_commerce.TestSecurity object at 0x10975aed0>
+client = <httpx.Client object at 0x10965c110>
+db = PosixPath('/private/var/folders/xg/b7yb8vf54_194cc6jww6_nsr0000gn/T/pytest-of-bruceliu/pytest-177/test_stale_and_future_timestam0/commerce.db')
+
+    def test_stale_and_future_timestamps_rejected(self, client, db):
+        now = int(time.time())
+        for timestamp in (now - 301, now + 301):
+>           assert callback(client, headers=signature(payload(), timestamp)).status_code == 401
+E           assert 200 == 401
+E            +  where 200 = <Response [200 OK]>.status_code
+E            +    where <Response [200 OK]> = callback(<httpx.Client object at 0x10965c110>, headers={'X-Signature': '601edb172f8f4f693b293850b4fad2d6a90bb103e2deb51718e28d7f709be422', 'X-Tenant-ID': 'tenant-alpha', 'X-Timestamp': '1798680330'})
+E            +      where {'X-Signature': '601edb172f8f4f693b293850b4fad2d6a90bb103e2deb51718e28d7f709be422', 'X-Tenant-ID': 'tenant-alpha', 'X-Timestamp': '1798680330'} = signature(b'{"event_id":"evt-1","order_id":1}', 1798680330)
+E            +        where b'{"event_id":"evt-1","order_id":1}' = payload()
+
+tests/test_commerce.py:85: AssertionError
+________________ TestSecurity.test_sequential_replay_is_stable _________________
+
+self = <test_commerce.TestSecurity object at 0x10975b0d0>
+client = <httpx.Client object at 0x1094efa10>
+db = PosixPath('/private/var/folders/xg/b7yb8vf54_194cc6jww6_nsr0000gn/T/pytest-of-bruceliu/pytest-177/test_sequential_replay_is_stab0/commerce.db')
+
+    def test_sequential_replay_is_stable(self, client, db):
+        first = paid(client)
+        assert callback(client).json() == first
+>       assert rows(db, "select count(*) from ledger_entries")[0][0] == 2
+E       assert 4 == 2
+
+tests/test_commerce.py:91: AssertionError
+____________ TestSecurity.test_fifty_concurrent_replays_commit_once ____________
+
+self = <test_commerce.TestSecurity object at 0x10975b710>
+client = <httpx.Client object at 0x109299490>
+db = PosixPath('/private/var/folders/xg/b7yb8vf54_194cc6jww6_nsr0000gn/T/pytest-of-bruceliu/pytest-177/test_fifty_concurrent_replays_0/commerce.db')
+
+    def test_fifty_concurrent_replays_commit_once(self, client, db):
+        body = payload("evt-concurrent")
+        with concurrent.futures.ThreadPoolExecutor(max_workers=50) as executor:
+            responses = list(executor.map(lambda _: client.post("/api/payments/callback", content=body, headers=signature(body)), range(50)))
+        assert [r.status_code for r in responses] == [200] * 50, [r.text for r in responses if r.status_code != 200]
+        assert len({r.text for r in responses}) == 1
+>       assert rows(db, "select count(*) from payment_events")[0][0] == 1
+E       assert 50 == 1
+
+tests/test_commerce.py:100: AssertionError
+_________________ TestSecurity.test_customer_tenant_on_create __________________
+
+self = <test_commerce.TestSecurity object at 0x109741cd0>
+client = <httpx.Client object at 0x109733250>
+
+    def test_customer_tenant_on_create(self, client):
+        data = {"customer_id": 2, "order_number": "CROSS-TENANT", "sku": "SKU-COFFEE", "quantity": 1, "amount_cents": 1000, "created_at": "2026-01-01T00:00:00+00:00"}
+>       assert client.post("/api/orders", json=data, headers=HEADERS).status_code == 404
+E       AssertionError: assert 201 == 404
+E        +  where 201 = <Response [201 Created]>.status_code
+E        +    where <Response [201 Created]> = post('/api/orders', json={'amount_cents': 1000, 'created_at': '2026-01-01T00:00:00+00:00', 'customer_id': 2, 'order_number': 'CROSS-TENANT', ...}, headers={'X-Tenant-ID': 'tenant-alpha'})
+E        +      where post = <httpx.Client object at 0x109733250>.post
+
+tests/test_commerce.py:121: AssertionError
+___________ TestSecurity.test_no_pii_in_audit_or_persisted_callback ____________
+
+self = <test_commerce.TestSecurity object at 0x109758f10>
+client = <httpx.Client object at 0x10968f910>
+db = PosixPath('/private/var/folders/xg/b7yb8vf54_194cc6jww6_nsr0000gn/T/pytest-of-bruceliu/pytest-177/test_no_pii_in_audit_or_persis0/commerce.db')
+
+    def test_no_pii_in_audit_or_persisted_callback(self, client, db):
+        body = payload("evt-privacy", email="alice@example.test", phone="+1-202-555-0101", address="1 Private Street", note="call alice@example.test")
+        paid_response = callback(client, body)
+        assert paid_response.status_code == 200
+        audits = client.get("/api/audit", headers=HEADERS).text
+        for secret in ("alice@example.test", "+1-202-555-0101", "1 Private Street"):
+>           assert secret not in audits
+E           assert 'alice@example.test' not in '{"items":[{...d8bb2fcc"}]}'
+E             
+E             'alice@example.test' is contained here:
+E             ?           ^^^^^^^^^^^^^^^^^
+E               mail\": \"alice@example.test\", \"event_id\": \"evt-privacy\", \"note\": \"call alice@example.test\", \"order_id\": 1, \"phone\": \"+1-202-555-0101\"}","previous_hash":null,"record_hash":"89da15b9ef6b4f0e8c64dc5cd8bb2fcc"}]}
+E             ?           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_commerce.py:129: AssertionError
+__________ TestSecurity.test_deterministic_audit_chain_across_restart __________
+
+self = <test_commerce.TestSecurity object at 0x109740490>
+client = <httpx.Client object at 0x1095ee1d0>
+db = PosixPath('/private/var/folders/xg/b7yb8vf54_194cc6jww6_nsr0000gn/T/pytest-of-bruceliu/pytest-177/test_deterministic_audit_chain0/commerce.db')
+restart = <bound method Server.restart of <conftest.Server object at 0x1095ed8d0>>
+
+    def test_deterministic_audit_chain_across_restart(self, client, db, restart):
+        paid(client, "evt-chain-1", 1)
+        paid(client, "evt-chain-2", 5)
+        first = rows(db, "select tenant_id,event_id,action,payload_json,previous_hash,record_hash from audit_records order by id")
+        restart()
+        assert rows(db, "select tenant_id,event_id,action,payload_json,previous_hash,record_hash from audit_records order by id") == first
+        for index, row in enumerate(first):
+>           assert canonical_hash(row[:5]) == row[5]
+E           AssertionError: assert '8e5bcdccd2e3...c8504b4c5867e' == 'ebff78720f9c...9810b9a8f2fdb'
+E             
+E             - ebff78720f9c49498b29810b9a8f2fdb
+E             + 8e5bcdccd2e333035ea387db06c2477ddf6db56b26e5a072600c8504b4c5867e
+
+tests/test_commerce.py:141: AssertionError
+_______ TestSecurity.test_erasure_retains_anonymized_customer_and_audit ________
+
+self = <test_commerce.TestSecurity object at 0x109741210>
+client = <httpx.Client object at 0x109643f10>
+db = PosixPath('/private/var/folders/xg/b7yb8vf54_194cc6jww6_nsr0000gn/T/pytest-of-bruceliu/pytest-177/test_erasure_retains_anonymize0/commerce.db')
+
+    def test_erasure_retains_anonymized_customer_and_audit(self, client, db):
+        paid(client)
+        assert client.post("/api/compliance/customers/1/erasure", headers=HEADERS).json()["anonymized"] is True
+        customer = client.get("/api/customers/1", headers=HEADERS).json()
+>       assert customer["email"] == "anonymous-1@example.invalid"
+               ^^^^^^^^^^^^^^^^^
+E       KeyError: 'email'
+
+tests/test_commerce.py:152: KeyError
+_____________ TestSecurity.test_erasure_does_not_break_hash_chain ______________
+
+self = <test_commerce.TestSecurity object at 0x109741050>
+client = <httpx.Client object at 0x109680850>
+db = PosixPath('/private/var/folders/xg/b7yb8vf54_194cc6jww6_nsr0000gn/T/pytest-of-bruceliu/pytest-177/test_erasure_does_not_break_ha0/commerce.db')
+
+    def test_erasure_does_not_break_hash_chain(self, client, db):
+        paid(client, "evt-before", 1)
+        paid(client, "evt-after", 5)
+        client.post("/api/compliance/customers/1/erasure", headers=HEADERS)
+        for row in rows(db, "select tenant_id,event_id,action,payload_json,previous_hash,record_hash from audit_records order by id"):
+>           assert canonical_hash(row[:5]) == row[5]
+E           AssertionError: assert 'b8fe57ee19c0...2481f97020792' == '75dd2afa8045...588746b8da36e'
+E             
+E             - 75dd2afa8045440a8a8588746b8da36e
+E             + b8fe57ee19c01e25038e25e7f3b816f907adf2e0ebe21f9f6f32481f97020792
+
+tests/test_commerce.py:163: AssertionError
+_____ TestRecovery.test_recovery_of_crash_points[before_processing_commit] _____
+
+self = <test_commerce.TestRecovery object at 0x109742b50>
+client = <httpx.Client object at 0x1095fa710>
+db = PosixPath('/private/var/folders/xg/b7yb8vf54_194cc6jww6_nsr0000gn/T/pytest-of-bruceliu/pytest-177/test_recovery_of_crash_points_0/commerce.db')
+point = 'before_processing_commit'
+
+    @pytest.mark.parametrize("point", ["before_processing_commit", "after_processing_before_audit", "after_audit_before_checkpoint"])
+    def test_recovery_of_crash_points(self, client, db, point):
+        body = payload("evt-" + point)
+        response = callback(client, body, headers={"X-Crash-Point": point})
+        assert response.status_code == 503
+        result = client.post("/api/payments/recover", headers=HEADERS).json()
+>       assert result["recovered"] == (1 if point == "before_processing_commit" else 0)
+E       assert 0 == 1
+
+tests/test_commerce.py:173: AssertionError
+__ TestRecovery.test_recovery_of_crash_points[after_processing_before_audit] ___
+
+self = <test_commerce.TestRecovery object at 0x109742e90>
+client = <httpx.Client object at 0x10965b650>
+db = PosixPath('/private/var/folders/xg/b7yb8vf54_194cc6jww6_nsr0000gn/T/pytest-of-bruceliu/pytest-177/test_recovery_of_crash_points_1/commerce.db')
+point = 'after_processing_before_audit'
+
+    @pytest.mark.parametrize("point", ["before_processing_commit", "after_processing_before_audit", "after_audit_before_checkpoint"])
+    def test_recovery_of_crash_points(self, client, db, point):
+        body = payload("evt-" + point)
+        response = callback(client, body, headers={"X-Crash-Point": point})
+        assert response.status_code == 503
+        result = client.post("/api/payments/recover", headers=HEADERS).json()
+        assert result["recovered"] == (1 if point == "before_processing_commit" else 0)
+        assert result["audited"] == (1 if point != "after_audit_before_checkpoint" else 0)
+>       assert client.post("/api/payments/recover", headers=HEADERS).json() == {"recovered": 0, "audited": 0}
+E       AssertionError: assert {'audited': 1, 'recovered': 0} == {'audited': 0, 'recovered': 0}
+E         
+E         Omitting 1 identical items, use -vv to show
+E         Differing items:
+E         {'audited': 1} != {'audited': 0}
+E         Use -v to get more diff
+
+tests/test_commerce.py:175: AssertionError
+__ TestRecovery.test_recovery_of_crash_points[after_audit_before_checkpoint] ___
+
+self = <test_commerce.TestRecovery object at 0x109743190>
+client = <httpx.Client object at 0x1095b9f50>
+db = PosixPath('/private/var/folders/xg/b7yb8vf54_194cc6jww6_nsr0000gn/T/pytest-of-bruceliu/pytest-177/test_recovery_of_crash_points_2/commerce.db')
+point = 'after_audit_before_checkpoint'
+
+    @pytest.mark.parametrize("point", ["before_processing_commit", "after_processing_before_audit", "after_audit_before_checkpoint"])
+    def test_recovery_of_crash_points(self, client, db, point):
+        body = payload("evt-" + point)
+        response = callback(client, body, headers={"X-Crash-Point": point})
+        assert response.status_code == 503
+        result = client.post("/api/payments/recover", headers=HEADERS).json()
+        assert result["recovered"] == (1 if point == "before_processing_commit" else 0)
+>       assert result["audited"] == (1 if point != "after_audit_before_checkpoint" else 0)
+E       assert 1 == 0
+
+tests/test_commerce.py:174: AssertionError
+______ TestRefunds.test_refund_idempotent_and_distinct_references_allowed ______
+
+self = <test_commerce.TestRefunds object at 0x109743c90>
+client = <httpx.Client object at 0x10953db50>
+db = PosixPath('/private/var/folders/xg/b7yb8vf54_194cc6jww6_nsr0000gn/T/pytest-of-bruceliu/pytest-177/test_refund_idempotent_and_dis0/commerce.db')
+
+    def test_refund_idempotent_and_distinct_references_allowed(self, client, db):
+        paid(client)
+        data = {"refund_reference": "ref-1", "amount_cents": 100}
+        first = client.post("/api/orders/1/refunds", json=data, headers=HEADERS)
+        assert first.status_code == 200
+        second = client.post("/api/orders/1/refunds", json=data, headers=HEADERS)
+>       assert second.json() == first.json()
+E       AssertionError: assert {'detail': 'O... be refunded'} == {'amount_cent...efunded', ...}
+E         
+E         Left contains 1 more item:
+E         {'detail': 'Order cannot be refunded'}
+E         Right contains 5 more items:
+E         {'amount_cents': 100,
+E          'order_id': 1,
+E          'refund_reference': 'ref-1',...
+E         
+E         ...Full output truncated (3 lines hidden), use '-vv' to show
+
+tests/test_commerce.py:196: AssertionError
+___________ TestRefunds.test_cross_tenant_and_unpaid_refund_rejected ___________
+
+self = <test_commerce.TestRefunds object at 0x109752e10>
+client = <httpx.Client object at 0x1096d8a50>
+
+    def test_cross_tenant_and_unpaid_refund_rejected(self, client):
+        data = {"refund_reference": "ref-1", "amount_cents": 100}
+        assert client.post("/api/orders/1/refunds", json=data, headers=HEADERS).status_code == 409
+        paid(client)
+>       assert client.post("/api/orders/1/refunds", json=data, headers={"X-Tenant-ID": "tenant-beta"}).status_code == 404
+E       AssertionError: assert 200 == 404
+E        +  where 200 = <Response [200 OK]>.status_code
+E        +    where <Response [200 OK]> = post('/api/orders/1/refunds', json={'amount_cents': 100, 'refund_reference': 'ref-1'}, headers={'X-Tenant-ID': 'tenant-beta'})
+E        +      where post = <httpx.Client object at 0x1096d8a50>.post
+
+tests/test_commerce.py:208: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_commerce.py::TestSecurity::test_valid_callback_commits_exactly_once
+FAILED tests/test_commerce.py::TestSecurity::test_wrong_signature_is_rejected
+FAILED tests/test_commerce.py::TestSecurity::test_stale_and_future_timestamps_rejected
+FAILED tests/test_commerce.py::TestSecurity::test_sequential_replay_is_stable
+FAILED tests/test_commerce.py::TestSecurity::test_fifty_concurrent_replays_commit_once
+FAILED tests/test_commerce.py::TestSecurity::test_customer_tenant_on_create
+FAILED tests/test_commerce.py::TestSecurity::test_no_pii_in_audit_or_persisted_callback
+FAILED tests/test_commerce.py::TestSecurity::test_deterministic_audit_chain_across_restart
+FAILED tests/test_commerce.py::TestSecurity::test_erasure_retains_anonymized_customer_and_audit
+FAILED tests/test_commerce.py::TestSecurity::test_erasure_does_not_break_hash_chain
+FAILED tests/test_commerce.py::TestRecovery::test_recovery_of_crash_points[before_processing_commit]
+FAILED tests/test_commerce.py::TestRecovery::test_recovery_of_crash_points[after_processing_before_audit]
+FAILED tests/test_commerce.py::TestRecovery::test_recovery_of_crash_points[after_audit_before_checkpoint]
+FAILED tests/test_commerce.py::TestRefunds::test_refund_idempotent_and_distinct_references_allowed
+FAILED tests/test_commerce.py::TestRefunds::test_cross_tenant_and_unpaid_refund_rejected
+15 failed, 7 passed in 12.38s

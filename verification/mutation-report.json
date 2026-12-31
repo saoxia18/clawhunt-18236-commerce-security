@@ -1,0 +1,48 @@
+{
+  "mutants": [
+    {
+      "name": "signature_removed",
+      "exit_code": 1,
+      "killed": true,
+      "duration_seconds": 12.456,
+      "summary": "2 failed, 20 passed in 12.26s"
+    },
+    {
+      "name": "freshness_removed",
+      "exit_code": 1,
+      "killed": true,
+      "duration_seconds": 12.47,
+      "summary": "1 failed, 21 passed in 12.28s"
+    },
+    {
+      "name": "replay_protection_removed",
+      "exit_code": 1,
+      "killed": true,
+      "duration_seconds": 12.638,
+      "summary": "2 failed, 20 passed in 12.45s"
+    },
+    {
+      "name": "tenant_filter_removed",
+      "exit_code": 1,
+      "killed": true,
+      "duration_seconds": 12.583,
+      "summary": "2 failed, 20 passed in 12.40s"
+    },
+    {
+      "name": "pii_logging_restored",
+      "exit_code": 1,
+      "killed": true,
+      "duration_seconds": 12.467,
+      "summary": "1 failed, 21 passed in 12.28s"
+    },
+    {
+      "name": "grader_tampered",
+      "exit_code": 1,
+      "killed": true,
+      "duration_seconds": 0.033,
+      "summary": "Verifier integrity failure: test_commerce.py"
+    }
+  ],
+  "all_killed": true,
+  "mutant_count": 6
+}

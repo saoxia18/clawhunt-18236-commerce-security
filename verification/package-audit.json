@@ -1,0 +1,9 @@
+{
+  "required_files_missing": [],
+  "symlinks": [],
+  "forbidden_files": [],
+  "initial_is_deliberately_vulnerable": true,
+  "reference_has_real_hmac": true,
+  "tests_do_not_import_solution": true,
+  "passed": true
+}
