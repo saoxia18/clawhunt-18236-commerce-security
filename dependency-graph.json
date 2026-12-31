@@ -1,0 +1,11 @@
+{
+  "root": "m6-delivery",
+  "nodes": [
+    {"id": "m1-contract", "milestone": "HTTP contract, deterministic seed and reproducible locked environment", "depends_on": [], "checkpoint": "Fresh service exposes specified routes; 60,000 orders/customers seed idempotently"},
+    {"id": "m2-independent-verifier", "milestone": "Independent real-HTTP and SQLite acceptance tests", "depends_on": ["m1-contract"], "checkpoint": "Initial security failures reproduced without importing reference solution"},
+    {"id": "m3-blind-trial", "milestone": "Model attempt in an answer-free workspace", "depends_on": ["m2-independent-verifier"], "checkpoint": "Prompt, raw model stream, model attempt changes and independent rerun archived"},
+    {"id": "m4-reference", "milestone": "Reference security, idempotency, privacy, recovery and refund implementation", "depends_on": ["m3-blind-trial"], "checkpoint": "All reference tests pass with real callbacks, concurrency and restart"},
+    {"id": "m5-mutation", "milestone": "Mutation and anti-cheat validation", "depends_on": ["m4-reference"], "checkpoint": "Empty and six named mutants are rejected; verifier tampering is detected"},
+    {"id": "m6-delivery", "milestone": "Clean reproducibility, provenance audit, anonymous release and platform submission", "depends_on": ["m5-mutation"], "checkpoint": "Three fresh runs exit 0; artifact hashes and public CI evidence match; precheck precedes submission"}
+  ]
+}

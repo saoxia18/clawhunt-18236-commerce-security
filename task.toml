@@ -1,0 +1,24 @@
+[task]
+name = "commerce-security-compliance"
+version = "1.0.0"
+description = "Original four-merchant commerce hardening task with 60,000 deterministic synthetic records"
+domain = "ecommerce-security-compliance"
+difficulty = "hard"
+
+[environment]
+type = "docker"
+dockerfile = "environment/Dockerfile"
+port = 8000
+startup_command = "/usr/local/bin/bootstrap.sh"
+
+[verifier]
+command = "bash verify.sh"
+reference = "solution/reference"
+reference_must_pass = true
+empty_must_fail = true
+
+[provenance]
+production_data = false
+external_credentials = false
+synthetic_record_count = 60000
+license = "MIT"
