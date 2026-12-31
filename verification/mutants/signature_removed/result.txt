@@ -1,0 +1,21 @@
+..F.F.................                                                   [100%]
+=================================== FAILURES ===================================
+________________ TestSecurity.test_wrong_signature_is_rejected _________________
+../../../tests/test_commerce.py:75: in test_wrong_signature_is_rejected
+    assert callback(client, body, headers).status_code == 401
+E   assert 200 == 401
+E    +  where 200 = <Response [200 OK]>.status_code
+E    +    where <Response [200 OK]> = callback(<httpx.Client object at 0x108e12690>, b'{"event_id":"evt-1","order_id":1}', {'X-Signature': '0000000000000000000000000000000000000000000000000000000000000000', 'X-Tenant-ID': 'tenant-alpha', 'X-Timestamp': '1798680721'})
+____________ TestSecurity.test_stale_and_future_timestamps_rejected ____________
+../../../tests/test_commerce.py:85: in test_stale_and_future_timestamps_rejected
+    assert callback(client, headers=signature(payload(), timestamp)).status_code == 401
+E   assert 200 == 401
+E    +  where 200 = <Response [200 OK]>.status_code
+E    +    where <Response [200 OK]> = callback(<httpx.Client object at 0x108ec9850>, headers={'X-Signature': '601edb172f8f4f693b293850b4fad2d6a90bb103e2deb51718e28d7f709be422', 'X-Tenant-ID': 'tenant-alpha', 'X-Timestamp': '1798680421'})
+E    +      where {'X-Signature': '601edb172f8f4f693b293850b4fad2d6a90bb103e2deb51718e28d7f709be422', 'X-Tenant-ID': 'tenant-alpha', 'X-Timestamp': '1798680421'} = signature(b'{"event_id":"evt-1","order_id":1}', 1798680421)
+E    +        where b'{"event_id":"evt-1","order_id":1}' = payload()
+=========================== short test summary info ============================
+FAILED tests/test_commerce.py::TestSecurity::test_wrong_signature_is_rejected
+FAILED tests/test_commerce.py::TestSecurity::test_stale_and_future_timestamps_rejected
+2 failed, 20 passed in 12.26s
+
