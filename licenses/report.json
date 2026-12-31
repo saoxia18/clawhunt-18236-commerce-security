@@ -1,0 +1,205 @@
+{
+  "application_provenance": "Original work; no copied third-party application source",
+  "runtime_external_services": [],
+  "production_data": false,
+  "locked_packages": [
+    {
+      "name": "annotated-doc",
+      "version": "0.0.7",
+      "license_expression": "MIT",
+      "license_classifiers": [],
+      "license_notice": null,
+      "requires_python": ">=3.11"
+    },
+    {
+      "name": "annotated-types",
+      "version": "0.9.0",
+      "license_expression": "MIT",
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_notice": null,
+      "requires_python": ">=3.11"
+    },
+    {
+      "name": "anyio",
+      "version": "4.17.0",
+      "license_expression": "MIT",
+      "license_classifiers": [],
+      "license_notice": null,
+      "requires_python": ">=3.11"
+    },
+    {
+      "name": "certifi",
+      "version": "2026.11.20",
+      "license_expression": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: Mozilla Public License 2.0 (MPL 2.0)"
+      ],
+      "license_notice": "MPL-2.0",
+      "requires_python": ">=3.7"
+    },
+    {
+      "name": "click",
+      "version": "8.5.1",
+      "license_expression": "BSD-3-Clause",
+      "license_classifiers": [],
+      "license_notice": null,
+      "requires_python": ">=3.10"
+    },
+    {
+      "name": "fastapi",
+      "version": "0.128.0",
+      "license_expression": "MIT",
+      "license_classifiers": [],
+      "license_notice": null,
+      "requires_python": ">=3.9"
+    },
+    {
+      "name": "greenlet",
+      "version": "3.2.4",
+      "license_expression": null,
+      "license_classifiers": [],
+      "license_notice": "MIT AND Python-2.0",
+      "requires_python": ">=3.9"
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0",
+      "license_expression": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_notice": "MIT",
+      "requires_python": ">=3.8"
+    },
+    {
+      "name": "httpcore",
+      "version": "1.0.9",
+      "license_expression": "BSD-3-Clause",
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_notice": null,
+      "requires_python": ">=3.8"
+    },
+    {
+      "name": "httpx",
+      "version": "0.28.1",
+      "license_expression": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ],
+      "license_notice": "BSD-3-Clause",
+      "requires_python": ">=3.8"
+    },
+    {
+      "name": "idna",
+      "version": "3.22",
+      "license_expression": "BSD-3-Clause",
+      "license_classifiers": [],
+      "license_notice": null,
+      "requires_python": ">=3.10"
+    },
+    {
+      "name": "iniconfig",
+      "version": "2.3.1",
+      "license_expression": "MIT",
+      "license_classifiers": [],
+      "license_notice": null,
+      "requires_python": ">=3.10"
+    },
+    {
+      "name": "packaging",
+      "version": "26.4",
+      "license_expression": "Apache-2.0 OR BSD-2-Clause",
+      "license_classifiers": [],
+      "license_notice": null,
+      "requires_python": ">=3.10"
+    },
+    {
+      "name": "pluggy",
+      "version": "1.7.0",
+      "license_expression": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_notice": "MIT",
+      "requires_python": ">=3.10"
+    },
+    {
+      "name": "pydantic",
+      "version": "2.14.4",
+      "license_expression": "MIT",
+      "license_classifiers": [],
+      "license_notice": null,
+      "requires_python": ">=3.10"
+    },
+    {
+      "name": "pydantic_core",
+      "version": "2.50.5",
+      "license_expression": "MIT",
+      "license_classifiers": [],
+      "license_notice": null,
+      "requires_python": ">=3.10"
+    },
+    {
+      "name": "Pygments",
+      "version": "2.21.1",
+      "license_expression": "BSD-2-Clause",
+      "license_classifiers": [],
+      "license_notice": null,
+      "requires_python": ">=3.9"
+    },
+    {
+      "name": "pytest",
+      "version": "8.4.2",
+      "license_expression": null,
+      "license_classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ],
+      "license_notice": "MIT",
+      "requires_python": ">=3.9"
+    },
+    {
+      "name": "SQLAlchemy",
+      "version": "2.0.45",
+      "license_expression": null,
+      "license_classifiers": [],
+      "license_notice": "MIT",
+      "requires_python": ">=3.7"
+    },
+    {
+      "name": "starlette",
+      "version": "0.50.0",
+      "license_expression": "BSD-3-Clause",
+      "license_classifiers": [],
+      "license_notice": null,
+      "requires_python": ">=3.10"
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "license_expression": "PSF-2.0",
+      "license_classifiers": [],
+      "license_notice": null,
+      "requires_python": ">=3.9"
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "license_expression": "MIT",
+      "license_classifiers": [],
+      "license_notice": null,
+      "requires_python": ">=3.10"
+    },
+    {
+      "name": "uvicorn",
+      "version": "0.38.0",
+      "license_expression": "BSD-3-Clause",
+      "license_classifiers": [],
+      "license_notice": null,
+      "requires_python": ">=3.9"
+    }
+  ]
+}
