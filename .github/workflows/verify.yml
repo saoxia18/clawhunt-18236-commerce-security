@@ -1,0 +1,32 @@
+name: verify
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --require-hashes -r environment/requirements.lock
+      - run: bash solution/solve.sh
+      - run: PYTHON="$PWD/.venv/bin/python" bash verify.sh
+      - run: .venv/bin/python verification/run_mutations.py
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f environment/Dockerfile -t commerce-harbor:verification environment
+      - run: docker run -d --name commerce -p 8000:8000 commerce-harbor:verification
+      - run: |
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8000/health; then exit 0; fi
+            sleep 1
+          done
+          docker logs commerce
+          exit 1
+      - run: docker exec commerce python -c "import sqlite3; c=sqlite3.connect('/service/app/commerce.db'); assert c.execute('select count(*) from orders').fetchone()[0] == 60000; assert c.execute('select count(*) from customers').fetchone()[0] == 60000; print('Docker seed: 60000 orders/customers')"
