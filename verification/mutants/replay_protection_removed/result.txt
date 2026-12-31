@@ -1,0 +1,15 @@
+.....FF...............                                                   [100%]
+=================================== FAILURES ===================================
+________________ TestSecurity.test_sequential_replay_is_stable _________________
+../../../tests/test_commerce.py:91: in test_sequential_replay_is_stable
+    assert rows(db, "select count(*) from ledger_entries")[0][0] == 2
+E   assert 4 == 2
+____________ TestSecurity.test_fifty_concurrent_replays_commit_once ____________
+../../../tests/test_commerce.py:100: in test_fifty_concurrent_replays_commit_once
+    assert rows(db, "select count(*) from payment_events")[0][0] == 1
+E   assert 50 == 1
+=========================== short test summary info ============================
+FAILED tests/test_commerce.py::TestSecurity::test_sequential_replay_is_stable
+FAILED tests/test_commerce.py::TestSecurity::test_fifty_concurrent_replays_commit_once
+2 failed, 20 passed in 12.45s
+
