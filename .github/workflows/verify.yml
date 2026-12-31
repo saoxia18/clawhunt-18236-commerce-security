@@ -29,4 +29,5 @@ jobs:
           done
           docker logs commerce
           exit 1
-      - run: docker exec commerce python -c "import sqlite3; c=sqlite3.connect('/service/app/commerce.db'); assert c.execute('select count(*) from orders').fetchone()[0] == 60000; assert c.execute('select count(*) from customers').fetchone()[0] == 60000; print('Docker seed: 60000 orders/customers')"
+      - run: |
+          docker exec commerce python -c "import sqlite3; c=sqlite3.connect('/service/app/commerce.db'); assert c.execute('select count(*) from orders').fetchone()[0] == 60000; assert c.execute('select count(*) from customers').fetchone()[0] == 60000; print('Docker seed: 60000 orders/customers')"
