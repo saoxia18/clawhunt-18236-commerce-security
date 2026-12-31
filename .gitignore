@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+*.db
+*.sqlite*
+trial/workspace/
+verification/runs/
+.pytest_cache/
+.DS_Store
+build_work/
+*.tar.gz
+trial/review/
+trial/stderr.log
+verification/mutants/*/environment/
+verification/mutants/*/tests/
+verification/mutants/*/.pytest_cache/
